@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1366">
+<title>☢ APOCALIPSIS NUCLEAR · Tarjeta de Crédito</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Bebas+Neue&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --red:#ff2020; --orange:#ff6600; --yellow:#ffd700; --green:#00ff41;
+  --bg:#050508;  --sur:#0d0d14;    --brd:#2a0a00;
+  --txt:#f5e8d0; --dim:#ccaa88;    --muted:#aa8866;
+
+  /* ── SISTEMA DE SOMBRAS PROFESIONAL ──
+     Halo oscuro difuso = legibilidad sin deformar el trazo */
+
+  /* Textos pequeños/medianos: halo negro suave */
+  --sh-sm: 0 1px 3px rgba(0,0,0,.95), 0 0 6px rgba(0,0,0,.8), 1px 1px 4px rgba(0,0,0,.9);
+
+  /* Textos medianos con color: halo oscuro + glow suave del color */
+  --sh-red:    0 1px 3px rgba(0,0,0,.95), 0 0 8px rgba(0,0,0,.8), 0 0 14px rgba(255,32,32,.5);
+  --sh-orange: 0 1px 3px rgba(0,0,0,.95), 0 0 8px rgba(0,0,0,.8), 0 0 14px rgba(255,102,0,.5);
+  --sh-yellow: 0 1px 3px rgba(0,0,0,.95), 0 0 8px rgba(0,0,0,.8), 0 0 14px rgba(255,215,0,.5);
+  --sh-green:  0 1px 3px rgba(0,0,0,.95), 0 0 8px rgba(0,0,0,.8), 0 0 14px rgba(0,255,65,.5);
+  --sh-white:  0 1px 3px rgba(0,0,0,.95), 0 0 6px rgba(0,0,0,.8);
+
+  /* Números grandes: sombra más profunda + glow fuerte */
+  --sh-BIG-red:    0 2px 6px rgba(0,0,0,1), 0 0 16px rgba(0,0,0,.9), 0 0 28px rgba(255,32,32,.7),  0 0 50px rgba(255,32,32,.3);
+  --sh-BIG-orange: 0 2px 6px rgba(0,0,0,1), 0 0 16px rgba(0,0,0,.9), 0 0 28px rgba(255,102,0,.7),  0 0 50px rgba(255,102,0,.3);
+  --sh-BIG-yellow: 0 2px 6px rgba(0,0,0,1), 0 0 16px rgba(0,0,0,.9), 0 0 28px rgba(255,215,0,.7),  0 0 50px rgba(255,215,0,.3);
+  --sh-BIG-green:  0 2px 6px rgba(0,0,0,1), 0 0 16px rgba(0,0,0,.9), 0 0 28px rgba(0,255,65,.7),   0 0 50px rgba(0,255,65,.3);
+}
+
+html{width:1366px}
+body{
+  width:1366px; min-height:100vh;
+  background:var(--bg); color:var(--txt);
+  font-family:'Share Tech Mono',monospace;
+  overflow-x:hidden;
+  animation:flicker 7s infinite;
+}
+@keyframes flicker{0%,100%{opacity:1}93%{opacity:1}93.3%{opacity:.87}93.7%{opacity:1}97.2%{opacity:.93}97.6%{opacity:1}}
+
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.13) 3px,rgba(0,0,0,.13) 4px),
+    linear-gradient(rgba(255,26,26,.025) 1px,transparent 1px) 0 0/50px 50px,
+    linear-gradient(90deg,rgba(255,26,26,.025) 1px,transparent 1px) 0 0/50px 50px,
+    radial-gradient(ellipse at 50% 40%,transparent 35%,rgba(0,0,0,.82) 100%);
+}
+
+.shell{position:relative;z-index:1;width:1366px;padding:0 32px 48px}
+
+/* ── TOPBAR ── */
+.topbar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:9px 0;border-bottom:1px solid var(--brd);
+  font-size:13px;letter-spacing:2px;text-transform:uppercase;
+}
+.tb-l{color:var(--red);text-shadow:var(--sh-red)}
+.tb-c{display:flex;gap:24px;color:var(--dim);text-shadow:var(--sh-sm)}
+.tb-c span{display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;animation:blink 1.3s infinite}
+.dr{background:var(--red);box-shadow:0 0 6px var(--red)}
+.dg{background:var(--green);box-shadow:0 0 6px var(--green)}
+.dy{background:var(--yellow);box-shadow:0 0 6px var(--yellow)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+.tb-r{color:var(--dim);text-shadow:var(--sh-sm)}
+#clk{color:var(--yellow);text-shadow:var(--sh-yellow)}
+
+/* ── HEADER ── */
+.hdr{text-align:center;padding:14px 0 10px}
+.hdr-badge{
+  display:inline-block;font-size:12px;letter-spacing:3px;
+  color:var(--red);text-shadow:var(--sh-red);
+  border:1px solid #660000;padding:4px 18px;margin-bottom:10px;
+  animation:blink 2.5s infinite;
+}
+.hdr h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:74px;line-height:.92;letter-spacing:5px;
+  background:linear-gradient(170deg,#ffffff 0%,#ffe066 30%,#ff8800 60%,#ff2020 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 3px 10px rgba(0,0,0,1)) drop-shadow(0 0 20px rgba(255,100,0,.6));
+}
+.hdr-sub{
+  font-size:13px;color:var(--dim);letter-spacing:2px;margin-top:6px;
+  text-shadow:var(--sh-sm);
+}
+.yt-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  margin-top:10px;font-family:'Oswald',sans-serif;font-size:18px;font-weight:700;
+  letter-spacing:2px;color:#fff;text-decoration:none;text-transform:uppercase;
+  text-shadow:var(--sh-BIG-red);
+  background:rgba(255,32,32,.18);border:2px solid var(--red);
+  padding:8px 28px;
+  box-shadow:0 0 12px rgba(255,32,32,.4),inset 0 0 20px rgba(255,32,32,.08);
+  transition:all .2s;
+}
+.yt-btn:hover{background:rgba(255,32,32,.3);box-shadow:0 0 28px rgba(255,32,32,.7)}
+.sep{width:100%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--red),var(--orange),var(--red),transparent);
+  box-shadow:0 0 8px var(--red);margin:8px 0}
+
+/* ── GRID ── */
+.grid{display:grid;grid-template-columns:490px 1fr;gap:20px;margin-top:16px;align-items:start}
+
+/* ── PANEL ── */
+.panel{background:var(--sur);border:1px solid var(--brd);position:relative;overflow:hidden}
+.panel::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--red),transparent)}
+.ph{
+  padding:10px 16px;border-bottom:1px solid var(--brd);
+  font-size:13px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--red);text-shadow:var(--sh-red);
+  background:rgba(255,32,32,.05);display:flex;align-items:center;gap:8px;
+}
+.pb{padding:16px 18px}
+
+/* ── FIELDS ── */
+.fg{margin-bottom:14px}
+.fl{
+  display:block;font-size:13px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--orange);text-shadow:var(--sh-orange);margin-bottom:6px;
+}
+.fb{
+  background:rgba(0,0,0,.55);border:1px solid #440d00;
+  display:flex;align-items:center;gap:8px;padding:10px 14px;
+  transition:border-color .2s,box-shadow .2s;
+}
+.fb:focus-within{border-color:var(--red);box-shadow:0 0 14px rgba(255,32,32,.25)}
+.fp{
+  font-family:'Oswald',sans-serif;font-size:24px;font-weight:700;
+  color:var(--orange);text-shadow:var(--sh-BIG-orange);min-width:20px;
+}
+.fb input[type=number]{
+  background:transparent;border:none;outline:none;
+  font-family:'Share Tech Mono',monospace;font-size:28px;
+  color:var(--yellow);text-shadow:var(--sh-yellow);
+  width:100%;-moz-appearance:textfield;
+}
+.fb input::-webkit-outer-spin-button,.fb input::-webkit-inner-spin-button{-webkit-appearance:none}
+.fb input::placeholder{color:var(--muted);text-shadow:none}
+.fh{font-size:12px;color:var(--muted);letter-spacing:.5px;margin-top:4px;text-shadow:var(--sh-sm)}
+
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* ── RADIOS ── */
+.rg{display:flex;gap:16px;margin-top:6px}
+.rl{display:flex;align-items:center;gap:7px;font-size:15px;
+  color:var(--txt);text-shadow:var(--sh-sm);cursor:pointer;letter-spacing:.5px}
+input[type=radio]{accent-color:var(--red);width:16px;height:16px;cursor:pointer}
+
+/* ── PRESETS ── */
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.preset{
+  font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.5px;
+  padding:5px 12px;background:transparent;border:1px solid #440d00;
+  color:var(--muted);cursor:pointer;text-transform:uppercase;transition:all .15s;
+  text-shadow:var(--sh-sm);
+}
+.preset:hover{
+  border-color:var(--orange);color:var(--orange);
+  background:rgba(255,102,0,.1);text-shadow:var(--sh-orange);
+}
+
+/* ── LAUNCH BUTTON ── */
+.lzone{margin-top:18px;text-align:center}
+.lw{
+  font-size:11px;letter-spacing:3px;color:var(--red);
+  text-shadow:var(--sh-red);animation:blink 1.5s infinite;margin-bottom:8px;
+}
+.btnuke{
+  width:100%;padding:20px 0;
+  background:radial-gradient(ellipse at 40% 35%,#ff5500,#cc0000 50%,#660000);
+  border:3px solid var(--orange);cursor:pointer;position:relative;
+  box-shadow:0 0 0 4px #330000,0 0 0 6px #550000,0 0 32px rgba(255,60,0,.65),
+    inset 0 2px 8px rgba(255,200,0,.35),inset 0 -2px 6px rgba(0,0,0,.6);
+  transition:all .15s;display:flex;flex-direction:column;align-items:center;gap:4px;
+}
+.btnuke:hover{
+  box-shadow:0 0 0 4px #440000,0 0 0 6px #770000,0 0 60px rgba(255,60,0,.95),
+    inset 0 2px 8px rgba(255,200,0,.5);
+  transform:scale(1.01);
+}
+.btnuke:active{transform:scale(.97)}
+.btnuke::before{content:'';position:absolute;top:6px;left:25%;right:25%;
+  height:4px;background:rgba(255,220,150,.22);border-radius:2px}
+.bns{font-size:34px;filter:drop-shadow(0 0 10px rgba(255,220,0,1));line-height:1}
+.bnt{
+  font-family:'Oswald',sans-serif;font-size:26px;font-weight:700;letter-spacing:5px;
+  color:#fff;
+  text-shadow:0 2px 8px rgba(0,0,0,1),0 0 20px rgba(255,140,0,.8),0 0 40px rgba(255,60,0,.5);
+  text-transform:uppercase;
+}
+.bnst{
+  font-size:11px;letter-spacing:2px;color:#ffcc99;
+  text-shadow:0 1px 4px rgba(0,0,0,.9),0 0 10px rgba(255,100,0,.5);
+}
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  15%{transform:translateX(-7px) rotate(-1deg)}
+  30%{transform:translateX(7px) rotate(1deg)}
+  45%{transform:translateX(-5px)}60%{transform:translateX(5px)}75%{transform:translateX(-2px)}
+}
+.shk{animation:shake .5s ease}
+
+/* ── FLASH ── */
+.flov{position:fixed;inset:0;z-index:999;pointer-events:none;opacity:0}
+@keyframes flashfx{
+  0%{opacity:0}
+  10%{opacity:.4;background:rgba(255,240,180,.45)}
+  25%{opacity:.18;background:rgba(255,130,0,.2)}
+  100%{opacity:0}
+}
+.flov.fire{animation:flashfx .55s ease forwards}
+
+/* ── RESULTS ── */
+#rpanel{display:none;animation:nrev .55s ease both}
+@keyframes nrev{
+  0%{opacity:0;transform:scale(.96) translateY(16px);filter:brightness(3)}
+  30%{filter:brightness(1.5)}
+  100%{opacity:1;transform:scale(1) translateY(0);filter:brightness(1)}
+}
+
+/* ── RATES BLOCK ── */
+.rates-block{
+  border:2px solid var(--red);padding:14px 16px;margin-bottom:14px;
+  background:linear-gradient(135deg,rgba(255,32,32,.12),rgba(255,102,0,.05));
+  box-shadow:0 0 20px rgba(255,32,32,.25);position:relative;overflow:hidden;
+}
+.rates-block::after{
+  content:'☢';position:absolute;right:10px;top:50%;
+  transform:translateY(-50%);font-size:80px;opacity:.04;
+  animation:spin 10s linear infinite;
+}
+@keyframes spin{from{transform:translateY(-50%) rotate(0)}to{transform:translateY(-50%) rotate(360deg)}}
+.rb-title{
+  font-size:11px;letter-spacing:4px;color:var(--red);text-shadow:var(--sh-red);
+  text-transform:uppercase;margin-bottom:10px;
+}
+.rb-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.rb-card{
+  background:rgba(0,0,0,.45);border:1px solid #440000;padding:14px 12px;
+}
+.rb-card.rb-main{
+  border:2px solid var(--red);background:rgba(255,32,32,.1);
+  box-shadow:0 0 16px rgba(255,32,32,.3),inset 0 0 20px rgba(255,32,32,.05);
+}
+.rb-lbl{
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;
+}
+.rb-lbl.lo{color:var(--orange);text-shadow:var(--sh-orange)}
+.rb-lbl.ly{color:var(--yellow);text-shadow:var(--sh-yellow)}
+.rb-lbl.lr{color:var(--red);text-shadow:var(--sh-red);animation:blink 2s infinite}
+.rb-val{font-family:'Bebas Neue',sans-serif;line-height:1}
+.rb-val.vo{font-size:54px;color:var(--orange);text-shadow:var(--sh-BIG-orange)}
+.rb-val.vy{font-size:54px;color:var(--yellow);text-shadow:var(--sh-BIG-yellow)}
+.rb-val.vr{font-size:64px;color:var(--red);text-shadow:var(--sh-BIG-red)}
+.rb-val span{font-size:28px}
+.rb-sub{font-size:11px;margin-top:3px}
+.rb-sub.so{color:var(--orange);text-shadow:var(--sh-orange)}
+.rb-sub.sy{color:var(--yellow);text-shadow:var(--sh-yellow)}
+.rb-sub.sr{color:var(--red);text-shadow:var(--sh-red)}
+
+/* ── IMPAGABLE ── */
+.ibox{
+  background:repeating-linear-gradient(
+    45deg,rgba(255,32,32,.1),rgba(255,32,32,.1) 8px,
+    rgba(255,102,0,.05) 8px,rgba(255,102,0,.05) 16px);
+  border:3px solid var(--red);padding:16px 20px;margin-bottom:14px;
+  animation:blink-brd 1s infinite;display:none;
+}
+@keyframes blink-brd{
+  0%,100%{border-color:var(--red);box-shadow:0 0 12px rgba(255,32,32,.5)}
+  50%{border-color:var(--orange);box-shadow:0 0 12px rgba(255,102,0,.5)}
+}
+.iico{font-size:42px;line-height:1;margin-bottom:4px}
+.itit{
+  font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:3px;
+  color:var(--red);text-shadow:var(--sh-BIG-red);
+}
+.itxt{
+  font-size:14px;color:var(--dim);margin-top:6px;line-height:1.6;
+  letter-spacing:.3px;text-shadow:var(--sh-sm);
+}
+.itxt strong{color:var(--red);text-shadow:var(--sh-red)}
+
+/* ── BLAST ── */
+.blast{
+  background:linear-gradient(135deg,rgba(255,32,32,.16),rgba(255,102,0,.07));
+  border:2px solid var(--red);padding:14px 20px;margin-bottom:14px;
+  box-shadow:0 0 16px rgba(255,32,32,.3);position:relative;overflow:hidden;
+}
+.blast::after{
+  content:'☢';position:absolute;right:14px;top:50%;
+  transform:translateY(-50%);font-size:64px;opacity:.06;
+  animation:spin 9s linear infinite;
+}
+.bst{font-size:11px;letter-spacing:4px;color:var(--red);text-shadow:var(--sh-red)}
+.btit{
+  font-family:'Bebas Neue',sans-serif;font-size:44px;line-height:1;letter-spacing:2px;
+  background:linear-gradient(90deg,#fff 0%,#ffd700 40%,#ff6600 70%,#ff2020 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 3px 8px rgba(0,0,0,1)) drop-shadow(0 0 16px rgba(255,100,0,.6));
+}
+.bsub{
+  font-size:13px;color:var(--dim);letter-spacing:.3px;margin-top:4px;
+  text-shadow:var(--sh-sm);
+}
+
+/* ── VERDICT ── */
+.vbox{
+  border:2px solid var(--orange);padding:14px 20px;margin-bottom:14px;
+  background:rgba(255,102,0,.05);
+  box-shadow:0 0 16px rgba(255,102,0,.2);
+  position:relative;
+}
+.vbox::before{
+  content:attr(data-label);position:absolute;top:-10px;left:16px;
+  background:var(--bg);padding:0 8px;font-size:10px;letter-spacing:3px;
+  text-transform:uppercase;color:var(--orange);text-shadow:var(--sh-orange);
+}
+.vamt{
+  font-family:'Bebas Neue',sans-serif;font-size:68px;line-height:1;letter-spacing:2px;
+  color:var(--red);text-shadow:var(--sh-BIG-red);
+}
+.vsub{
+  font-size:14px;color:var(--dim);letter-spacing:.3px;margin-top:4px;
+  text-shadow:var(--sh-sm);line-height:1.5;
+}
+.vsub strong{color:var(--yellow);text-shadow:var(--sh-yellow)}
+
+/* ── KPI ROW ── */
+.krow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.kpi{
+  background:var(--sur);border:1px solid var(--brd);
+  padding:14px 12px;position:relative;overflow:hidden;
+}
+.kpi::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px}
+.kr::after{background:var(--red);box-shadow:0 0 8px var(--red)}
+.ko::after{background:var(--orange);box-shadow:0 0 8px var(--orange)}
+.ky::after{background:var(--yellow);box-shadow:0 0 8px var(--yellow)}
+.kg::after{background:var(--green);box-shadow:0 0 8px var(--green)}
+.klbl{
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);margin-bottom:6px;text-shadow:var(--sh-sm);
+}
+.kval{font-family:'Bebas Neue',sans-serif;font-size:36px;line-height:1}
+.kr .kval{color:var(--red);text-shadow:var(--sh-BIG-red)}
+.ko .kval{color:var(--orange);text-shadow:var(--sh-BIG-orange)}
+.ky .kval{color:var(--yellow);text-shadow:var(--sh-BIG-yellow)}
+.kg .kval{color:var(--green);text-shadow:var(--sh-BIG-green)}
+.khint{font-size:11px;color:var(--muted);margin-top:4px;text-shadow:var(--sh-sm)}
+
+/* ── METER ── */
+.mwrap{border:1px solid var(--brd);padding:12px 16px;margin-bottom:14px;background:var(--sur)}
+.mtit{
+  font-size:11px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--dim);text-shadow:var(--sh-sm);
+  margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;
+}
+.mlvl{
+  font-family:'Bebas Neue',sans-serif;font-size:22px;
+  color:var(--red);text-shadow:var(--sh-BIG-red);
+}
+.mtrack{height:20px;background:rgba(0,0,0,.6);border:1px solid #330000;overflow:hidden}
+.mfill{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,#00aa22,#ffd700,#ff6600,#ff2020,#ff0066);
+  transition:width 1.2s cubic-bezier(.16,1,.3,1);position:relative;
+}
+.mfill::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:50px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.22));
+  animation:sf .9s infinite;
+}
+@keyframes sf{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
+.mlabs{
+  display:flex;justify-content:space-between;font-size:11px;
+  color:var(--muted);letter-spacing:.5px;margin-top:5px;
+  text-transform:uppercase;text-shadow:var(--sh-sm);
+}
+
+/* ── BARS ── */
+.bwrap{border:1px solid var(--brd);padding:12px 16px;margin-bottom:14px;background:var(--sur)}
+.btitle{
+  font-size:11px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--dim);text-shadow:var(--sh-sm);margin-bottom:12px;
+}
+.brow{margin-bottom:12px}
+.brow:last-child{margin-bottom:0}
+.bmeta{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px}
+.bname{color:var(--dim);letter-spacing:.3px;text-shadow:var(--sh-sm)}
+.btrack{height:13px;background:rgba(0,0,0,.5);border:1px solid #1a0500;overflow:hidden}
+.bfill{height:100%;width:0%;transition:width 1.2s cubic-bezier(.16,1,.3,1)}
+
+/* ── BREAKDOWN ── */
+.bdwrap{border:1px solid var(--brd);margin-bottom:14px;background:var(--sur)}
+.bdhead{
+  padding:9px 16px;border-bottom:1px solid var(--brd);font-size:11px;
+  letter-spacing:3px;text-transform:uppercase;color:var(--dim);
+  text-shadow:var(--sh-sm);background:rgba(255,32,32,.04);
+}
+.bdr{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:9px 16px;border-bottom:1px solid rgba(42,10,0,.5);
+}
+.bdr:last-child{border-bottom:none}
+.bdl{font-size:13px;color:var(--dim);letter-spacing:.3px;text-shadow:var(--sh-sm)}
+.bdv{font-family:'Share Tech Mono',monospace;font-size:15px}
+.cr .bdv{color:var(--red);text-shadow:var(--sh-red)}
+.co .bdv{color:var(--orange);text-shadow:var(--sh-orange)}
+.cy .bdv{color:var(--yellow);text-shadow:var(--sh-yellow)}
+.cg .bdv{color:var(--green);text-shadow:var(--sh-green)}
+.cw .bdv{color:var(--txt);text-shadow:var(--sh-sm)}
+
+/* ── SCENARIOS ── */
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.scard{border:1px solid var(--brd);padding:14px;text-align:center;background:var(--sur)}
+.scard.sb{border-color:var(--red);background:rgba(255,32,32,.05)}
+.scard.sm{border-color:var(--orange)}
+.scard.sg{border-color:var(--green);background:rgba(0,255,65,.03)}
+.sico{font-size:26px;margin-bottom:5px}
+.stit{
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--dim);text-shadow:var(--sh-sm);margin-bottom:5px;
+}
+.sval{font-family:'Bebas Neue',sans-serif;font-size:30px;line-height:1}
+.sb .sval{color:var(--red);text-shadow:var(--sh-BIG-red)}
+.sm .sval{color:var(--yellow);text-shadow:var(--sh-BIG-yellow)}
+.sg .sval{color:var(--green);text-shadow:var(--sh-BIG-green)}
+.sdesc{font-size:12px;color:var(--dim);margin-top:4px;line-height:1.5;text-shadow:var(--sh-sm)}
+
+/* ── NOTE ── */
+.note{
+  border:1px solid rgba(255,215,0,.25);padding:12px 16px;
+  background:rgba(255,215,0,.04);font-size:13px;color:var(--dim);
+  letter-spacing:.3px;line-height:1.7;text-shadow:var(--sh-sm);
+}
+.note strong{color:var(--yellow);text-shadow:var(--sh-yellow)}
+
+/* ── SEC DIV ── */
+.sdiv{display:flex;align-items:center;gap:12px;margin:14px 0 10px}
+.sdlbl{
+  font-size:10px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--muted);white-space:nowrap;text-shadow:var(--sh-sm);
+}
+.sdline{flex:1;height:1px;background:var(--brd)}
+
+/* ── FOOTER ── */
+footer{
+  border-top:1px solid var(--brd);margin-top:28px;
+  padding:14px 0;display:flex;justify-content:space-between;align-items:center;
+}
+.fyt a{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'Oswald',sans-serif;font-size:20px;font-weight:700;letter-spacing:2px;
+  color:#fff;text-decoration:none;text-transform:uppercase;
+  text-shadow:var(--sh-BIG-red);
+  background:rgba(255,32,32,.1);border:2px solid var(--red);
+  padding:9px 24px;
+  box-shadow:0 0 12px rgba(255,32,32,.4);
+  transition:all .2s;
+}
+.fyt a:hover{background:rgba(255,32,32,.22);box-shadow:0 0 26px rgba(255,32,32,.7)}
+.fnote{
+  font-size:12px;color:var(--dim);letter-spacing:1px;
+  text-align:right;text-shadow:var(--sh-sm);
+}
+
+/* ── PLACEHOLDER ── */
+#pholder{
+  height:420px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:14px;border:2px dashed #280800;background:var(--sur);
+}
+#pholder .pico{font-size:72px;opacity:.12;animation:spin 14s linear infinite}
+#pholder p{
+  font-size:13px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;
+  text-align:center;line-height:1.8;text-shadow:var(--sh-sm);
+}
+</style>
+</head>
+<body>
+<div class="flov" id="flov"></div>
+<div class="shell">
+
+  <div class="topbar">
+    <div class="tb-l"><span class="dot dr"></span> &nbsp;SISTEMA ALERTA FINANCIERA · NIVEL ROJO</div>
+    <div class="tb-c">
+      <span><span class="dot dg"></span>REACTOR ACTIVO</span>
+      <span><span class="dot dy"></span>DEUDA EN EXPANSIÓN</span>
+      <span><span class="dot dr"></span>CONTENCIÓN FALLIDA</span>
+    </div>
+    <div class="tb-r">T-MINUS: <span id="clk">00:00:00</span></div>
+  </div>
+
+  <div class="hdr">
+    <div class="hdr-badge">☢ &nbsp;ALERTA MÁXIMA · SECTOR FINANCIERO · REPÚBLICA ARGENTINA 2026&nbsp; ☢</div>
+    <h1>El Botón del Apocalipsis<br>Nuclear de tu Economía</h1>
+    <div class="hdr-sub">SIMULADOR DE DESTRUCCIÓN FINANCIERA · TARJETA DE CRÉDITO ARGENTINA</div>
+    <a class="yt-btn" href="https://www.youtube.com/@sugerencIAsdeinversi%C3%B3n?sub_confirmation=1" target="_blank">
+      ▶ &nbsp;youtube.com/@sugerencIAsdeinversión
+    </a>
+  </div>
+  <div class="sep"></div>
+
+  <div class="grid">
+
+    <!-- LEFT: INPUTS -->
+    <div>
+      <div class="panel">
+        <div class="ph">☢ &nbsp;PARÁMETROS DE DESTRUCCIÓN</div>
+        <div class="pb">
+
+          <div class="fg">
+            <label class="fl">▸ Deuda actual en tarjeta</label>
+            <div class="fb"><span class="fp">$</span>
+              <input type="number" id="deuda" placeholder="0" min="0" step="1000">
+            </div>
+            <div class="fh">☣ Saldo total en pesos del resumen de tu tarjeta</div>
+          </div>
+
+          <div class="fg">
+            <label class="fl">▸ Pago mínimo mensual</label>
+            <div class="fb"><span class="fp">$</span>
+              <input type="number" id="pago" placeholder="0" min="0" step="1000">
+            </div>
+            <div class="fh">☣ El pago mínimo que figura en tu resumen de tarjeta</div>
+          </div>
+
+          <div class="fg">
+            <label class="fl">▸ CFT anual — costo financiero total</label>
+            <div class="fb">
+              <span class="fp" style="font-size:17px;letter-spacing:1px">CFT</span>
+              <input type="number" id="cfti" placeholder="0" min="0" max="999" step="1">
+              <span style="font-family:'Oswald',sans-serif;font-size:22px;font-weight:700;
+                color:var(--orange);text-shadow:var(--sh-BIG-orange);white-space:nowrap">% anual</span>
+            </div>
+            <div class="presets">
+              <button class="preset" onclick="document.getElementById('cfti').value=90">TNA 90%</button>
+              <button class="preset" onclick="document.getElementById('cfti').value=140">Banco público</button>
+              <button class="preset" onclick="document.getElementById('cfti').value=210">Banco privado</button>
+              <button class="preset" onclick="document.getElementById('cfti').value=280">Fintech</button>
+              <button class="preset" onclick="document.getElementById('cfti').value=350">Máximo</button>
+            </div>
+            <div class="fh" style="margin-top:6px">☣ Rango típico 2026:
+              <strong style="color:var(--orange);text-shadow:var(--sh-orange)">200%–300% anual</strong>.
+              Buscalo en tu resumen.
+            </div>
+          </div>
+
+          <div class="f2">
+            <div class="fg">
+              <label class="fl">▸ Compras nuevas / mes</label>
+              <div class="fb"><span class="fp">$</span>
+                <input type="number" id="compras" placeholder="0" min="0" step="500">
+              </div>
+              <div class="fh">☣ Si seguís comprando con la tarjeta</div>
+            </div>
+            <div class="fg">
+              <label class="fl">▸ ¿CFT incluye IVA?</label>
+              <div class="rg">
+                <label class="rl"><input type="radio" name="iva" value="si" checked> SÍ</label>
+                <label class="rl"><input type="radio" name="iva" value="no"> NO (+21%)</label>
+              </div>
+              <div class="fh">☣ Generalmente ya lo incluye</div>
+            </div>
+          </div>
+
+          <div class="lzone">
+            <div class="lw">⚠ ADVERTENCIA · CONFIRME ANTES DE LANZAR ⚠</div>
+            <button class="btnuke" id="btnnuke" onclick="calcular()">
+              <div class="bns">☢</div>
+              <div class="bnt">ACEPTAR</div>
+              <div class="bnst">y expónete a la radiación de los intereses</div>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: RESULTS -->
+    <div>
+      <div id="rpanel">
+
+        <div class="rates-block">
+          <div class="rb-title">☢ &nbsp;TASAS DE DESTRUCCIÓN ACTIVAS</div>
+          <div class="rb-grid">
+            <div class="rb-card">
+              <div class="rb-lbl lo">Tasa Mensual Efectiva</div>
+              <div class="rb-val vo" id="rb-mensual">—</div>
+              <div class="rb-sub so">por mes sobre el saldo</div>
+            </div>
+            <div class="rb-card">
+              <div class="rb-lbl ly">Tasa Anual Efectiva</div>
+              <div class="rb-val vy" id="rb-anual">—</div>
+              <div class="rb-sub sy">interés compuesto real</div>
+            </div>
+            <div class="rb-card rb-main">
+              <div class="rb-lbl lr">☢ CFT Total Anual</div>
+              <div class="rb-val vr" id="rb-cft">—</div>
+              <div class="rb-sub sr">el costo real del financiamiento</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ibox" id="ibox">
+          <div class="iico">☢</div>
+          <div class="itit">⚠ EXTINCIÓN FINANCIERA</div>
+          <div class="itxt" id="itxt"></div>
+        </div>
+
+        <div class="blast">
+          <div class="bst">☢ &nbsp;EXPLOSIÓN DETECTADA · ZONA DE IMPACTO: TU ECONOMÍA&nbsp; ☢</div>
+          <div class="btit" id="btit">DETONACIÓN CONFIRMADA</div>
+          <div class="bsub" id="bsub"></div>
+        </div>
+
+        <div class="vbox" data-label="▸ DINERO QUE PERDÉS EN INTERESES — EL COSTO REAL">
+          <div class="vamt" id="vamt"></div>
+          <div class="vsub" id="vsub"></div>
+        </div>
+
+        <div class="krow">
+          <div class="kpi kr">
+            <div class="klbl">Total desembolsado</div>
+            <div class="kval" id="ktot"></div>
+            <div class="khint" id="ktoth"></div>
+          </div>
+          <div class="kpi ko">
+            <div class="klbl">Solo en intereses</div>
+            <div class="kval" id="kint"></div>
+            <div class="khint" id="kinth"></div>
+          </div>
+          <div class="kpi ky">
+            <div class="klbl">Tiempo pagando</div>
+            <div class="kval" id="ktim"></div>
+            <div class="khint" id="ktimh"></div>
+          </div>
+          <div class="kpi kg">
+            <div class="klbl">Multiplicador</div>
+            <div class="kval" id="kmul"></div>
+            <div class="khint" id="kmulh"></div>
+          </div>
+        </div>
+
+        <div class="mwrap">
+          <div class="mtit">
+            <span>☢ &nbsp;NIVEL DE DAÑO FINANCIERO</span>
+            <span class="mlvl" id="mlvl">—</span>
+          </div>
+          <div class="mtrack"><div class="mfill" id="mfill"></div></div>
+          <div class="mlabs">
+            <span>MÍNIMO</span><span>MODERADO</span><span>GRAVE</span>
+            <span>CRÍTICO</span><span>CATASTRÓFICO</span>
+          </div>
+        </div>
+
+        <div class="bwrap">
+          <div class="btitle">📊 &nbsp;COMPOSICIÓN DEL DAÑO — CAPITAL VS INTERESES</div>
+          <div id="barsc"></div>
+        </div>
+
+        <div class="bdwrap">
+          <div class="bdhead">☢ &nbsp;DESGLOSE COMPLETO</div>
+          <div id="bdc"></div>
+        </div>
+
+        <div class="sdiv"><span class="sdlbl">Simulación de supervivencia</span><span class="sdline"></span></div>
+        <div class="sgrid" id="sgrid"></div>
+
+        <div class="note">
+          <strong>⚠ ADVERTENCIA:</strong> Cálculo basado en CFT mensualizado sobre saldo remanente. Resultados orientativos.
+          <strong>La única defensa real: pagar el saldo total cada mes.</strong> ☢
+        </div>
+
+      </div>
+
+      <div id="pholder">
+        <div class="pico">☢</div>
+        <p>Ingresá los parámetros<br>y presioná el botón<br>para ver la destrucción</p>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="fyt">
+      <a href="https://www.youtube.com/@sugerencIAsdeinversi%C3%B3n?sub_confirmation=1" target="_blank">
+        ▶ &nbsp;youtube.com/@sugerencIAsdeinversión
+      </a>
+    </div>
+    <div class="fnote">
+      Calculadora educativa · No constituye asesoramiento financiero<br>
+      ☢ El botón del apocalipsis nuclear de tu economía · 2026
+    </div>
+  </footer>
+
+</div>
+
+<script>
+function tick(){
+  const n=new Date(),pad=v=>String(v).padStart(2,'0');
+  document.getElementById('clk').textContent=pad(n.getHours())+':'+pad(n.getMinutes())+':'+pad(n.getSeconds());
+}
+setInterval(tick,1000);tick();
+
+function fmt(n){
+  if(!isFinite(n))return'∞';
+  return'$'+n.toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+
+function calcular(){
+  const D  = parseFloat(document.getElementById('deuda').value)  ||0;
+  const P  = parseFloat(document.getElementById('pago').value)   ||0;
+  const CI = parseFloat(document.getElementById('cfti').value)   ||0;
+  const C  = parseFloat(document.getElementById('compras').value)||0;
+  const ivaYa = document.querySelector('input[name=iva]:checked').value==='si';
+
+  if(D<=0||P<=0||CI<=0){alert('⚠ Ingresá deuda, pago mínimo y CFT.');return;}
+
+  const fl=document.getElementById('flov');
+  fl.classList.remove('fire');void fl.offsetWidth;fl.classList.add('fire');
+  const btn=document.getElementById('btnnuke');
+  btn.classList.add('shk');setTimeout(()=>btn.classList.remove('shk'),600);
+
+  const cftA = CI/100;
+  const base = ivaYa ? cftA : cftA*1.21;
+  const cftM = Math.pow(1+base,1/12)-1;
+  const teaA = (Math.pow(1+cftM,12)-1)*100;
+
+  document.getElementById('rb-mensual').innerHTML=(cftM*100).toFixed(2)+'<span>%</span>';
+  document.getElementById('rb-anual').innerHTML=teaA.toFixed(1)+'<span>%</span>';
+  document.getElementById('rb-cft').innerHTML=CI.toFixed(0)+'<span>%</span>';
+
+  const int1=(D*cftM);
+  const impag=(int1+C)>=P;
+
+  let s=D,totP=0,totI=0,m=0;
+  const MAX=1200;
+  if(impag){
+    for(let i=0;i<360;i++){const ii=s*cftM;s+=ii+C-P;totI+=ii;totP+=P;m++;}
+  } else {
+    while(s>0.01&&m<MAX){
+      const ii=s*cftM;totI+=ii;
+      const am=P-ii-C;if(am<=0)break;
+      s=Math.max(0,s-am);totP+=P;m++;
+    }
+    if(s>0&&s<P)totP+=s;
+  }
+
+  const a=Math.floor(m/12),mr=m%12;
+  const mult=impag?null:totP/D;
+  const extra=impag?null:totP-D;
+
+  document.getElementById('rpanel').style.display='block';
+  document.getElementById('pholder').style.display='none';
+  setTimeout(()=>document.getElementById('rpanel').scrollIntoView({behavior:'smooth',block:'start'}),200);
+
+  const ib=document.getElementById('ibox');
+  if(impag){
+    ib.style.display='block';
+    document.getElementById('itxt').innerHTML=
+      `Tu pago de <strong>${fmt(P)}</strong> NO cubre el interés del 1° mes (<strong>${fmt(int1)}</strong>).
+       Después de 30 años la deuda sería <strong>${fmt(s)}</strong>.
+       Necesitás mínimo <strong>${fmt(int1+C+1)}</strong>/mes para frenar el crecimiento.`;
+  } else ib.style.display='none';
+
+  document.getElementById('btit').textContent=impag
+    ?'⚠ EXTINCIÓN FINANCIERA — DEUDA IMPAGABLE'
+    :`IMPACTO CONFIRMADO — ${a>0?a+' AÑOS ':''} ${mr>0?mr+' MESES':''}`;
+  document.getElementById('bsub').textContent=impag
+    ?`Con ${fmt(P)}/mes y CFT ${CI}% la deuda de ${fmt(D)} nunca se extingue.`
+    :`${fmt(D)} · Pago ${fmt(P)}/mes · CFT ${CI}% · Total a pagar: ${fmt(totP)}`;
+
+  document.getElementById('vamt').textContent=impag?'∞ INFINITO':fmt(extra);
+  document.getElementById('vsub').innerHTML=impag
+    ?'La deuda <strong>nunca se extingue</strong>. Cada mes que pagás el mínimo, crece.'
+    :`Dinero perdido en intereses — nada a cambio. <strong>${mult.toFixed(1)}x</strong> tu deuda original.`;
+
+  document.getElementById('ktot').textContent=impag?'∞':fmt(totP);
+  document.getElementById('ktoth').textContent=impag?'Nunca terminás':m+' cuotas';
+  document.getElementById('kint').textContent=impag?fmt(totI)+'*':fmt(extra);
+  document.getElementById('kinth').textContent=impag?'*30 años pagando':Math.round(extra/D*100)+'% extra';
+  document.getElementById('ktim').textContent=impag?'∞':(a>0?a+'a ':'')+mr+'m';
+  document.getElementById('ktimh').textContent=impag?'Para siempre':m+' pagos';
+  document.getElementById('kmul').textContent=impag?'∞':mult.toFixed(2)+'x';
+  document.getElementById('kmulh').textContent=impag?'Deuda infinita':'Veces la original';
+
+  let dmg=0,lvl='';
+  if(impag){dmg=100;lvl='☢ EXTINCIÓN';}
+  else{
+    dmg=Math.min(100,((mult-1)/7)*100);
+    lvl=dmg<20?'MÍNIMO':dmg<40?'MODERADO':dmg<60?'GRAVE':dmg<80?'CRÍTICO':'☢ CATASTRÓFICO';
+  }
+  document.getElementById('mlvl').textContent=lvl;
+  setTimeout(()=>document.getElementById('mfill').style.width=dmg+'%',300);
+
+  const bc=document.getElementById('barsc');
+  if(!impag){
+    const bars=[
+      {n:'Capital (deuda original)',v:D,    p:(D/totP)*100,    c:'#00ff41', sh:'var(--sh-green)'},
+      {n:'Intereses pagados',       v:extra, p:(extra/totP)*100,c:'#ff2020', sh:'var(--sh-red)'},
+      {n:'Total desembolsado',      v:totP,  p:100,             c:'#ff6600', sh:'var(--sh-orange)'},
+    ];
+    bc.innerHTML=bars.map(b=>`<div class="brow">
+      <div class="bmeta">
+        <span class="bname">${b.n}</span>
+        <span style="font-family:'Share Tech Mono',monospace;font-size:15px;
+          color:${b.c};text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 10px ${b.c}88">${fmt(b.v)}</span>
+      </div>
+      <div class="btrack">
+        <div class="bfill" data-p="${b.p}"
+          style="background:${b.c};box-shadow:0 0 8px ${b.c}66"></div>
+      </div>
+    </div>`).join('');
+    setTimeout(()=>document.querySelectorAll('.bfill[data-p]')
+      .forEach(e=>e.style.width=e.dataset.p+'%'),300);
+  } else {
+    bc.innerHTML=`<div style="color:var(--red);font-size:14px;letter-spacing:1px;
+      padding:6px 0;text-shadow:var(--sh-red)">⚠ Deuda impagable — las barras no aplican.</div>`;
+  }
+
+  document.getElementById('bdc').innerHTML=`
+    <div class="bdr cw"><span class="bdl">Deuda original</span><span class="bdv">${fmt(D)}</span></div>
+    <div class="bdr cw"><span class="bdl">Pago mínimo mensual</span><span class="bdv">${fmt(P)}</span></div>
+    <div class="bdr cw"><span class="bdl">CFT ingresado</span><span class="bdv">${CI}% anual</span></div>
+    <div class="bdr co"><span class="bdl">Tasa mensual efectiva</span><span class="bdv">${(cftM*100).toFixed(3)}%</span></div>
+    <div class="bdr cy"><span class="bdl">Tasa anual efectiva (compuesta)</span><span class="bdv">${teaA.toFixed(2)}%</span></div>
+    <div class="bdr cw"><span class="bdl">Compras adicionales / mes</span><span class="bdv">${fmt(C)}</span></div>
+    <div class="bdr co"><span class="bdl">Interés del primer mes</span><span class="bdv">${fmt(int1)}</span></div>
+    <div class="bdr ${impag?'cr':'cy'}"><span class="bdl">Capital amortizado el 1° mes</span>
+      <span class="bdv">${impag?'⚠ NEGATIVO':fmt(P-int1-C)}</span></div>
+    ${!impag?`
+    <div class="bdr cr"><span class="bdl">Total intereses pagados</span><span class="bdv">${fmt(extra)}</span></div>
+    <div class="bdr cr"><span class="bdl">Total desembolsado</span><span class="bdv">${fmt(totP)}</span></div>
+    <div class="bdr cr"><span class="bdl">Multiplicador de deuda</span><span class="bdv">${mult.toFixed(3)}x</span></div>
+    <div class="bdr co"><span class="bdl">Duración total</span><span class="bdv">${m} meses · ${a} años y ${mr} meses</span></div>
+    `:`
+    <div class="bdr cr"><span class="bdl">Estado</span><span class="bdv">IMPAGABLE ∞</span></div>
+    <div class="bdr cr"><span class="bdl">Deuda tras 30 años pagando</span><span class="bdv">${fmt(s)}</span></div>
+    <div class="bdr co"><span class="bdl">Pago para detener el crecimiento</span><span class="bdv">${fmt(int1+C+1)}/mes</span></div>
+    `}
+  `;
+
+  const sg=document.getElementById('sgrid');
+  if(!impag){
+    const sim=pago=>{
+      let ss=D,tt=0,mm=0;
+      while(ss>0.01&&mm<MAX){
+        const ii=ss*cftM;const am=pago-ii-C;
+        if(am<=0)return null;
+        ss=Math.max(0,ss-am);tt+=pago;mm++;
+      }
+      return{t:tt,m:mm,ah:totP-tt};
+    };
+    const s2=sim(P*2),s3=sim(P*3);
+    sg.innerHTML=`
+      <div class="scard sb">
+        <div class="sico">☢</div>
+        <div class="stit">Pago mínimo actual</div>
+        <div class="sval">${a>0?a+'a ':''} ${mr}m</div>
+        <div class="sdesc">Total: ${fmt(totP)}<br>Intereses: ${fmt(extra)}</div>
+      </div>
+      <div class="scard sm">
+        <div class="sico">⚡</div>
+        <div class="stit">Doble (${fmt(P*2)}/mes)</div>
+        <div class="sval">${s2?(Math.floor(s2.m/12)>0?Math.floor(s2.m/12)+'a ':'')+s2.m%12+'m':'∞'}</div>
+        <div class="sdesc">${s2?'Total: '+fmt(s2.t)+'<br>Ahorrás: '+fmt(s2.ah):'Sigue impagable'}</div>
+      </div>
+      <div class="scard sg">
+        <div class="sico">🚀</div>
+        <div class="stit">Triple (${fmt(P*3)}/mes)</div>
+        <div class="sval">${s3?(Math.floor(s3.m/12)>0?Math.floor(s3.m/12)+'a ':'')+s3.m%12+'m':'∞'}</div>
+        <div class="sdesc">${s3?'Total: '+fmt(s3.t)+'<br>Ahorrás: '+fmt(s3.ah):'Sigue impagable'}</div>
+      </div>`;
+  } else {
+    sg.innerHTML=`<div class="scard sb" style="grid-column:1/-1">
+      <div class="sico">🆘</div>
+      <div class="stit">Pago mínimo para detener la catástrofe</div>
+      <div class="sval">${fmt(int1+C+1)}/mes</div>
+      <div class="sdesc">Solo cubre intereses — no reduce el capital</div>
+    </div>`;
+  }
+}
+</script>
+</body>
+</html>
